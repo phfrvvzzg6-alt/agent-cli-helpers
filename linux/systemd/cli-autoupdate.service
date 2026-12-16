@@ -1,0 +1,14 @@
+# Runs cli-autoupdate.sh once (started by cli-autoupdate.timer). Copy the script to ~/.local/bin/ first.
+[Unit]
+Description=Update Claude Code and Codex CLIs after checks
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/cli-autoupdate.sh
+StandardInput=null
+StandardOutput=null
+StandardError=null
+TimeoutStartSec=3600
+# The Codex daemon restarted from here must live on after this unit ends
+KillMode=process

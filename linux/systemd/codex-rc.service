@@ -1,0 +1,17 @@
+# Runs codex-remote-keepalive.sh (systemd user service). Copy the script to ~/.local/bin/ first.
+# Set the folder the Codex daemon starts in with `systemctl --user edit codex-rc` (Environment=CODEX_RC_WORKDIR=/path).
+[Unit]
+Description=Codex Remote Control keepalive (%H)
+After=network-online.target
+
+[Service]
+Environment=CODEX_RC_WORKDIR=%h
+ExecStart=%h/.local/bin/codex-remote-keepalive.sh
+StandardInput=null
+StandardOutput=null
+StandardError=null
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=default.target

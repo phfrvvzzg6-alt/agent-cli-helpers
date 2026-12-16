@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'f=\"$HOME/.codex/hooks/py_check.py\"; if [ -f \"$f\" ]; then exec python3 -I \"$f\"; fi; exit 0'",
+            "timeout": 30,
+            "statusMessage": "Checking Python syntax"
+          }
+        ]
+      }
+    ]
+  }
+}
